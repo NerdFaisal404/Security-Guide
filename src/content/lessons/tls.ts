@@ -187,8 +187,8 @@ export const tls: Lesson = {
   ],
   resources: [
     {
-      label: "Cloudflare: what happens in a TLS handshake?",
-      url: "https://www.cloudflare.com/learning/ssl/what-happens-in-a-tls-handshake/",
+      label: "The Illustrated TLS 1.3 Connection: every byte explained",
+      url: "https://tls13.xargs.org/",
     },
   ],
 };

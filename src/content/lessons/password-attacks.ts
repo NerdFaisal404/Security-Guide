@@ -174,8 +174,8 @@ export const passwordAttacks: Lesson = {
   ],
   resources: [
     {
-      label: "CISA: turn on multifactor authentication",
-      url: "https://www.cisa.gov/secure-our-world/turn-mfa",
+      label: "UK NCSC: setting up 2-step verification",
+      url: "https://www.ncsc.gov.uk/guidance/setting-2-step-verification-2sv",
     },
     {
       label: "Have I Been Pwned: check whether your email is in a breach",

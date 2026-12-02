@@ -186,8 +186,8 @@ export const ciaTriad: Lesson = {
   ],
   resources: [
     {
-      label: "NIST glossary: confidentiality, integrity, availability",
-      url: "https://csrc.nist.gov/glossary/term/cia_triad",
+      label: "NIST glossary: confidentiality",
+      url: "https://csrc.nist.gov/glossary/term/confidentiality",
     },
   ],
 };

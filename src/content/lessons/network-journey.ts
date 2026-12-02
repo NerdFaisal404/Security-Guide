@@ -185,8 +185,8 @@ export const networkJourney: Lesson = {
   ],
   resources: [
     {
-      label: "Cloudflare: what is the OSI model?",
-      url: "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/",
+      label: "MDN: how does the Internet work?",
+      url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
     },
   ],
 };

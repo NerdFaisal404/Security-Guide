@@ -164,8 +164,8 @@ export const encryption: Lesson = {
   ],
   resources: [
     {
-      label: "Cloudflare: what is asymmetric encryption?",
-      url: "https://www.cloudflare.com/learning/ssl/what-is-asymmetric-encryption/",
+      label: "MDN glossary: public-key cryptography",
+      url: "https://developer.mozilla.org/en-US/docs/Glossary/Public-key_cryptography",
     },
   ],
 };

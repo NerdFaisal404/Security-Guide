@@ -173,8 +173,8 @@ export const phishing: Lesson = {
   ],
   resources: [
     {
-      label: "CISA: recognize and report phishing",
-      url: "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing",
+      label: "UK NCSC: how to spot and report phishing",
+      url: "https://www.ncsc.gov.uk/collection/phishing-scams",
     },
   ],
 };

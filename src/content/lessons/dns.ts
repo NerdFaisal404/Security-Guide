@@ -188,8 +188,8 @@ export const dns: Lesson = {
   ],
   resources: [
     {
-      label: "Cloudflare: what is DNS?",
-      url: "https://www.cloudflare.com/learning/dns/what-is-dns/",
+      label: "How DNS works: a short comic",
+      url: "https://howdns.works/",
     },
   ],
 };
