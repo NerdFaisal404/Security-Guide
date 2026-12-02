@@ -19,6 +19,7 @@ export type IconName =
   | "building";
 
 export type LabId =
+  | "content-discovery"
   | "cia-sorter"
   | "packet-layers"
   | "port-scan"

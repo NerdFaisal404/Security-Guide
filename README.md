@@ -4,11 +4,11 @@ An interactive first course in cyber security. Each lesson plays an idea out as 
 
 ## What is in it
 
-Eleven lessons in five chapters:
+Twelve lessons in five chapters:
 
 | Chapter | Lessons |
 | --- | --- |
-| Foundations | The CIA triad, How data crosses a network |
+| Foundations | Offensive security: think like an attacker, The CIA triad, How data crosses a network |
 | Networks | The TCP handshake, How DNS finds a website |
 | Cryptography | Encryption keys, Hashing and password storage, The TLS handshake |
 | Web attacks | SQL injection, Cross-site scripting |
@@ -17,7 +17,7 @@ Eleven lessons in five chapters:
 Every lesson has three parts:
 
 1. **Watch** - a step-by-step animation of who sends what to whom. Play it, pause it, change the speed, or step with the arrow keys. Click any box on the stage to read what it is.
-2. **Lab** - a hands-on exercise: bypass a practice login with SQL injection, crack a leaked hash, read a port scan, pick the phishing clues out of an email, and so on.
+2. **Lab** - a hands-on exercise: scan a practice shop for a hidden page, bypass a practice login with SQL injection, crack a leaked hash, read a port scan, pick the phishing clues out of an email, and so on.
 3. **Quiz** - three questions, each with the reasoning behind the answer.
 
 Finishing all three ticks the lesson off on the roadmap. Progress is saved in the browser's local storage; there are no accounts and no server-side data.

@@ -5,6 +5,7 @@ import type { LabId } from "@/content/types";
 import { CertInspector } from "./cert-inspector";
 import { CiaSorter } from "./cia-sorter";
 import { CipherPlayground } from "./cipher-playground";
+import { ContentDiscovery } from "./content-discovery";
 import { HashLab } from "./hash-lab";
 import { LookalikeDomains } from "./lookalike-domains";
 import { PacketLayers } from "./packet-layers";
@@ -16,6 +17,7 @@ import { SqliLab } from "./sqli-lab";
 import { XssLab } from "./xss-lab";
 
 export const LABS: Record<LabId, ComponentType<LabProps>> = {
+  "content-discovery": ContentDiscovery,
   "cia-sorter": CiaSorter,
   "packet-layers": PacketLayers,
   "port-scan": PortScan,

@@ -1,4 +1,5 @@
 import type { Chapter, Lesson } from "./types";
+import { offensiveSecurity } from "./lessons/offensive-security";
 import { ciaTriad } from "./lessons/cia-triad";
 import { networkJourney } from "./lessons/network-journey";
 import { tcpHandshake } from "./lessons/tcp-handshake";
@@ -15,8 +16,8 @@ export const chapters: Chapter[] = [
   {
     id: "foundations",
     title: "Foundations",
-    blurb: "What security protects, and how data actually moves.",
-    lessons: [ciaTriad, networkJourney],
+    blurb: "What the job is, what security protects, and how data actually moves.",
+    lessons: [offensiveSecurity, ciaTriad, networkJourney],
   },
   {
     id: "networks",
