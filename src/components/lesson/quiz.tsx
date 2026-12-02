@@ -11,8 +11,12 @@ interface QuizProps {
 }
 
 export function Quiz({ questions, onPass }: QuizProps) {
-  const [picked, setPicked] = useState<(number | null)[]>(() => questions.map(() => null));
-  const correct = picked.filter((choice, i) => choice === questions[i].answer).length;
+  const [picked, setPicked] = useState<(number | null)[]>(() =>
+    questions.map(() => null),
+  );
+  const correct = picked.filter(
+    (choice, i) => choice === questions[i].answer,
+  ).length;
   const passed = correct === questions.length;
 
   useEffect(() => {
@@ -22,8 +26,8 @@ export function Quiz({ questions, onPass }: QuizProps) {
   return (
     <div className="flex flex-col gap-5">
       <p className="text-sm text-muted-foreground">
-        Three quick questions. Pick an answer to see why it is right or wrong; you can change your
-        mind.
+        Three quick questions. Pick an answer to check it, and change it as
+        often as you like. The reasoning appears once you have it right.
       </p>
 
       {questions.map((question, q) => {
@@ -33,7 +37,9 @@ export function Quiz({ questions, onPass }: QuizProps) {
         return (
           <fieldset key={q} className="flex flex-col gap-2">
             <legend className="mb-2 text-[15px] leading-snug font-semibold">
-              <span className="mr-2 font-mono text-xs text-muted-foreground">{q + 1}</span>
+              <span className="mr-2 font-mono text-xs text-muted-foreground">
+                {q + 1}
+              </span>
               {question.question}
             </legend>
             {question.options.map((option, o) => {
@@ -45,7 +51,8 @@ export function Quiz({ questions, onPass }: QuizProps) {
                   key={o}
                   className={cn(
                     "flex cursor-pointer items-start gap-2.5 rounded-lg border bg-card px-3 py-2.5 text-sm leading-snug transition-colors has-focus-visible:ring-3 has-focus-visible:ring-ring/50",
-                    !selected && "border-border hover:border-line-strong hover:bg-accent/50",
+                    !selected &&
+                      "border-border hover:border-line-strong hover:bg-accent/50",
                     showRight && "border-safe bg-safe-soft",
                     showWrong && "border-danger bg-danger-soft",
                   )}
@@ -56,7 +63,9 @@ export function Quiz({ questions, onPass }: QuizProps) {
                     className="sr-only"
                     checked={selected}
                     onChange={() =>
-                      setPicked((previous) => previous.map((value, i) => (i === q ? o : value)))
+                      setPicked((previous) =>
+                        previous.map((value, i) => (i === q ? o : value)),
+                      )
                     }
                   />
                   <span
@@ -80,13 +89,22 @@ export function Quiz({ questions, onPass }: QuizProps) {
                 <p
                   className={cn(
                     "mt-1 rounded-md px-3 py-2 text-sm leading-relaxed",
-                    right ? "bg-safe-soft/70 text-foreground" : "bg-danger-soft/70 text-foreground",
+                    right
+                      ? "bg-safe-soft/70 text-foreground"
+                      : "bg-danger-soft/70 text-foreground",
                   )}
                 >
-                  <span className={cn("font-semibold", right ? "text-safe" : "text-danger")}>
+                  <span
+                    className={cn(
+                      "font-semibold",
+                      right ? "text-safe" : "text-danger",
+                    )}
+                  >
                     {right ? "Correct. " : "Not quite. "}
                   </span>
-                  {right ? question.why : "Have another look at the options and try again."}
+                  {right
+                    ? question.why
+                    : "Have another look at the options and try again."}
                 </p>
               )}
             </div>
@@ -97,7 +115,9 @@ export function Quiz({ questions, onPass }: QuizProps) {
       <div
         className={cn(
           "rounded-lg border px-3 py-2.5 text-sm font-medium",
-          passed ? "border-safe bg-safe-soft text-safe" : "border-border bg-muted/60 text-muted-foreground",
+          passed
+            ? "border-safe bg-safe-soft text-safe"
+            : "border-border bg-muted/60 text-muted-foreground",
         )}
         aria-live="polite"
       >

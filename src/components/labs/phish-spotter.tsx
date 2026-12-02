@@ -7,6 +7,7 @@ import { type LabProps, Note, useCompleteWhen } from "./shared";
 
 type SpotId =
   | "sender"
+  | "recipient"
   | "subject"
   | "logo"
   | "greeting"
@@ -21,6 +22,11 @@ const SPOTS: Record<SpotId, { flag: boolean; title: string; why: string }> = {
     flag: true,
     title: "Sender address",
     why: "The display name says IT Help Desk, but the address is at northwind-support.example. Your company's mail comes from northwind.example.",
+  },
+  recipient: {
+    flag: false,
+    title: "Recipient address",
+    why: "It really is your address. Phishing arrives in real inboxes, so being addressed correctly proves nothing.",
   },
   subject: {
     flag: true,
@@ -104,7 +110,11 @@ export function PhishSpotter({ onComplete }: LabProps) {
 
   const inspect = (id: SpotId) =>
     setClicked((list) => [...list.filter((item) => item !== id), id]);
-  const spot = (id: SpotId) => ({ id, seen: clicked.includes(id), onInspect: inspect });
+  const spot = (id: SpotId) => ({
+    id,
+    seen: clicked.includes(id),
+    onInspect: inspect,
+  });
 
   return (
     <div className="flex flex-col gap-3">
@@ -115,7 +125,11 @@ export function PhishSpotter({ onComplete }: LabProps) {
         )}
         aria-live="polite"
       >
-        <span>{done ? "All red flags found." : "Click anything in the email that looks wrong."}</span>
+        <span>
+          {done
+            ? "All red flags found."
+            : "Click anything in the email that looks wrong."}
+        </span>
         <span className="shrink-0 font-mono tabular-nums">
           {found} / {FLAG_COUNT}
         </span>
@@ -126,13 +140,21 @@ export function PhishSpotter({ onComplete }: LabProps) {
           <p className="text-xs text-muted-foreground">
             From:{" "}
             <Spot {...spot("sender")}>
-              <span className="font-semibold text-foreground">IT Help Desk</span>{" "}
-              <span className="font-mono">&lt;helpdesk@northwind-support.example&gt;</span>
+              <span className="font-semibold text-foreground">
+                IT Help Desk
+              </span>{" "}
+              <span className="font-mono">
+                &lt;helpdesk@northwind-support.example&gt;
+              </span>
             </Spot>
           </p>
-          <p className="text-xs text-muted-foreground">To: you@northwind.example</p>
+          <p className="text-xs text-muted-foreground">
+            To: <Spot {...spot("recipient")}>you@northwind.example</Spot>
+          </p>
           <p className="font-semibold">
-            <Spot {...spot("subject")}>URGENT: your password expires in 2 hours</Spot>
+            <Spot {...spot("subject")}>
+              URGENT: your password expires in 2 hours
+            </Spot>
           </p>
         </header>
 
@@ -150,11 +172,12 @@ export function PhishSpotter({ onComplete }: LabProps) {
           </p>
           <p>
             <Spot {...spot("notice")}>
-              Our records show that your network password is due to expire today.
+              Our records show that your network password is due to expire
+              today.
             </Spot>{" "}
             <Spot {...spot("threat")}>
-              If you do not confirm your details within 2 hours, your account will be permanently
-              disabled.
+              If you do not confirm your details within 2 hours, your account
+              will be permanently disabled.
             </Spot>
           </p>
           <div>
@@ -188,21 +211,27 @@ export function PhishSpotter({ onComplete }: LabProps) {
       </article>
 
       {last ? (
-        <Note tone={SPOTS[last].flag ? "danger" : "muted"} title={SPOTS[last].title}>
-          <span className="font-semibold">{SPOTS[last].flag ? "Red flag. " : "Not a signal. "}</span>
+        <Note
+          tone={SPOTS[last].flag ? "danger" : "muted"}
+          title={SPOTS[last].title}
+        >
+          <span className="font-semibold">
+            {SPOTS[last].flag ? "Red flag. " : "Not a signal. "}
+          </span>
           {SPOTS[last].why}
         </Note>
       ) : (
         <Note>
-          There are {FLAG_COUNT} red flags. Some parts of the email are harmless; clicking those
-          tells you why.
+          There are {FLAG_COUNT} red flags. Some parts of the email are
+          harmless; clicking those tells you why.
         </Note>
       )}
 
       {done && (
         <Note tone="safe" title="What to do with an email like this">
-          Do not click, do not reply. Report it with your mail app&apos;s report button or to the
-          security team, then delete it. If you already clicked, report that too, straight away.
+          Do not click, do not reply. Report it with your mail app&apos;s report
+          button or to the security team, then delete it. If you already
+          clicked, report that too, straight away.
         </Note>
       )}
     </div>
