@@ -13,11 +13,13 @@ import { PasswordStrength } from "./password-strength";
 import { PhishSpotter } from "./phish-spotter";
 import { PortScan } from "./port-scan";
 import type { LabProps } from "./shared";
+import { SocTriage } from "./soc-triage";
 import { SqliLab } from "./sqli-lab";
 import { XssLab } from "./xss-lab";
 
 export const LABS: Record<LabId, ComponentType<LabProps>> = {
   "content-discovery": ContentDiscovery,
+  "soc-triage": SocTriage,
   "cia-sorter": CiaSorter,
   "packet-layers": PacketLayers,
   "port-scan": PortScan,

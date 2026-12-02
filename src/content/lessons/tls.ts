@@ -191,4 +191,5 @@ export const tls: Lesson = {
       url: "https://tls13.xargs.org/",
     },
   ],
+  room: "Cryptography Concepts",
 };

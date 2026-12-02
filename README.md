@@ -4,11 +4,11 @@ An interactive first course in cyber security. Each lesson plays an idea out as 
 
 ## What is in it
 
-Twelve lessons in five chapters:
+Thirteen lessons in five chapters:
 
 | Chapter | Lessons |
 | --- | --- |
-| Foundations | Offensive security: think like an attacker, The CIA triad, How data crosses a network |
+| Foundations | Offensive security: think like an attacker, Defensive security: notice it, stop it, fix it, The CIA triad, How data crosses a network |
 | Networks | The TCP handshake, How DNS finds a website |
 | Cryptography | Encryption keys, Hashing and password storage, The TLS handshake |
 | Web attacks | SQL injection, Cross-site scripting |

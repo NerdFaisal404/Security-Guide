@@ -25,6 +25,23 @@ export function OverviewPanel({ lesson }: { lesson: Lesson }) {
         </ul>
       </section>
 
+      {lesson.room && (
+        <p className="rounded-lg border border-border bg-muted/50 px-3 py-2.5 text-sm leading-relaxed">
+          <span className="font-semibold">More practice: </span>
+          this lesson covers the same ground as the TryHackMe room “{lesson.room}”. Find it under{" "}
+          <a
+            href="https://tryhackme.com/hacktivities"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-info underline decoration-info/40 underline-offset-3 hover:decoration-info"
+          >
+            Learn on TryHackMe
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          .
+        </p>
+      )}
+
       {lesson.resources.length > 0 && (
         <section>
           <h3 className="display text-lg text-primary">Go deeper</h3>

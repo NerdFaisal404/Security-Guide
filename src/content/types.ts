@@ -16,10 +16,44 @@ export type IconName =
   | "app"
   | "fake-site"
   | "list"
-  | "building";
+  | "building"
+  | "shield"
+  | "firewall"
+  | "cpu"
+  | "memory"
+  | "disk"
+  | "desktop"
+  | "tablet"
+  | "keyboard"
+  | "printer"
+  | "usb"
+  | "folder"
+  | "file"
+  | "terminal"
+  | "key"
+  | "lock"
+  | "fingerprint"
+  | "wifi"
+  | "switch"
+  | "cable"
+  | "code"
+  | "table"
+  | "binary"
+  | "bug"
+  | "vm"
+  | "containers"
+  | "layers"
+  | "search"
+  | "settings"
+  | "eye"
+  | "team"
+  | "analyst"
+  | "briefcase"
+  | "graduate";
 
 export type LabId =
   | "content-discovery"
+  | "soc-triage"
   | "cia-sorter"
   | "packet-layers"
   | "port-scan"
@@ -102,6 +136,8 @@ export interface Lesson {
   lab: { id: LabId; title: string; goal: string };
   quiz: QuizQuestion[];
   resources: Resource[];
+  /** Name of the TryHackMe room that covers the same topic, for extra practice. */
+  room?: string;
 }
 
 export interface Chapter {

@@ -165,4 +165,5 @@ export const tcpHandshake: Lesson = {
       url: "https://nmap.org/book/man-port-scanning-basics.html",
     },
   ],
+  room: "Packets & Frames",
 };

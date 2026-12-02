@@ -192,4 +192,5 @@ export const dns: Lesson = {
       url: "https://howdns.works/",
     },
   ],
+  room: "DNS in Detail",
 };

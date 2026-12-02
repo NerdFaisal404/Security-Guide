@@ -189,4 +189,5 @@ export const networkJourney: Lesson = {
       url: "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
     },
   ],
+  room: "Packets & Frames",
 };

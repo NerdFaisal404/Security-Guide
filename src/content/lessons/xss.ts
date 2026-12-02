@@ -185,4 +185,5 @@ export const xss: Lesson = {
       url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
     },
   ],
+  room: "Become a Hacker",
 };

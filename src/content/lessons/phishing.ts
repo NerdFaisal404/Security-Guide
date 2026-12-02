@@ -177,4 +177,5 @@ export const phishing: Lesson = {
       url: "https://www.ncsc.gov.uk/collection/phishing-scams",
     },
   ],
+  room: "Become a Hacker",
 };

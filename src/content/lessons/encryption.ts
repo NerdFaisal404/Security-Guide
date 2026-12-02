@@ -168,4 +168,5 @@ export const encryption: Lesson = {
       url: "https://developer.mozilla.org/en-US/docs/Glossary/Public-key_cryptography",
     },
   ],
+  room: "Cryptography Concepts",
 };

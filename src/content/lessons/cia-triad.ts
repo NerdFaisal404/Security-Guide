@@ -190,4 +190,5 @@ export const ciaTriad: Lesson = {
       url: "https://csrc.nist.gov/glossary/term/confidentiality",
     },
   ],
+  room: "The CIA Triad",
 };

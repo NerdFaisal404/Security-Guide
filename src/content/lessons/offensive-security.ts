@@ -212,12 +212,9 @@ export const offensiveSecurity: Lesson = {
   ],
   resources: [
     {
-      label: "TryHackMe room: Offensive Security Intro (needs your account)",
-      url: "https://tryhackme.com/room/offensivesecurityintro",
-    },
-    {
       label: "UK NCSC: penetration testing guidance",
       url: "https://www.ncsc.gov.uk/guidance/penetration-testing",
     },
   ],
+  room: "Offensive Security Intro",
 };

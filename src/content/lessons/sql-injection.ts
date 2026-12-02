@@ -182,4 +182,5 @@ export const sqlInjection: Lesson = {
       url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
     },
   ],
+  room: "Become a Hacker",
 };

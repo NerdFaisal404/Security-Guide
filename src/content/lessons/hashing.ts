@@ -175,4 +175,5 @@ export const hashing: Lesson = {
       url: "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
     },
   ],
+  room: "Cryptography Concepts",
 };

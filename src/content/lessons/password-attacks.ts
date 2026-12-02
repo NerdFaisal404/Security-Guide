@@ -182,4 +182,5 @@ export const passwordAttacks: Lesson = {
       url: "https://haveibeenpwned.com/",
     },
   ],
+  room: "Become a Hacker",
 };
