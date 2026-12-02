@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Clock, FlaskConical } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -263,34 +263,36 @@ function LessonView({ lessonRef }: { lessonRef: LessonRef }) {
           />
 
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm" aria-live="polite">
-            <motion.div
-              key={stepIndex}
-              initial={reduceMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                Step {stepIndex + 1} of {lesson.steps.length}
-              </p>
-              <h2 className="display mt-1 text-2xl text-balance sm:text-[1.7rem]">{step.title}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed">{step.body}</p>
-              {step.code && (
-                <figure className="mt-3">
-                  <figcaption className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                    {step.code.label}
-                  </figcaption>
-                  <pre className="overflow-x-auto rounded-lg bg-primary px-3 py-2.5 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap text-primary-foreground [overflow-wrap:anywhere]">
-                    {step.code.text}
-                  </pre>
-                </figure>
-              )}
-              {stepIndex === lastStep && !progress?.lab && (
-                <Button className="mt-3" size="lg" onClick={() => openTab("lab")}>
-                  <FlaskConical data-icon="inline-start" />
-                  Now try it: {lesson.lab.title}
-                </Button>
-              )}
-            </motion.div>
+            <AnimatePresence initial={false}>
+              <motion.div
+                key={stepIndex}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.25 }}
+              >
+                <p className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                  Step {stepIndex + 1} of {lesson.steps.length}
+                </p>
+                <h2 className="display mt-1 text-2xl text-balance sm:text-[1.7rem]">{step.title}</h2>
+                <p className="mt-2 text-[15px] leading-relaxed">{step.body}</p>
+                {step.code && (
+                  <figure className="mt-3">
+                    <figcaption className="mb-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+                      {step.code.label}
+                    </figcaption>
+                    <pre className="overflow-x-auto rounded-lg bg-primary px-3 py-2.5 font-mono text-[12.5px] leading-relaxed whitespace-pre-wrap text-primary-foreground [overflow-wrap:anywhere]">
+                      {step.code.text}
+                    </pre>
+                  </figure>
+                )}
+                {stepIndex === lastStep && !progress?.lab && (
+                  <Button className="mt-3" size="lg" onClick={() => openTab("lab")}>
+                    <FlaskConical data-icon="inline-start" />
+                    Now try it: {lesson.lab.title}
+                  </Button>
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </section>
 

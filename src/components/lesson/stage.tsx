@@ -22,8 +22,9 @@ import {
   User,
   type LucideIcon,
 } from "lucide-react";
-import type { Actor, IconName, Message, Step, Tone } from "@/content/types";
+import type { Actor, IconName, Step, Tone } from "@/content/types";
 import { useElementSize } from "@/hooks/use-element-size";
+import { BADGE_STYLE, LABEL_STYLE, layoutStage, type Point } from "./stage-layout";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<IconName, LucideIcon> = {
@@ -69,36 +70,8 @@ const CARD_TONE: Record<Tone, string> = {
   muted: "border-line-strong bg-muted",
 };
 
-interface Point {
-  x: number;
-  y: number;
-}
-
-interface Wire {
-  message: Message;
-  start: Point;
-  end: Point;
-  label: Point;
-  angle: number;
-}
-
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
-}
-
-/** Where the line from one card's centre towards another leaves the card. */
-function edgePoint(from: Point, to: Point, halfW: number, halfH: number): Point {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  if (dx === 0 && dy === 0) return from;
-  const tx = dx === 0 ? Infinity : halfW / Math.abs(dx);
-  const ty = dy === 0 ? Infinity : halfH / Math.abs(dy);
-  const t = Math.min(tx, ty, 0.5);
-  return { x: from.x + dx * t, y: from.y + dy * t };
-}
-
-function lerp(a: Point, b: Point, t: number): Point {
-  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
 }
 
 interface StageProps {
@@ -135,47 +108,22 @@ export function Stage({ actors, step, playKey, speed, highlight, onSelect }: Sta
 
   const messages = useMemo(() => step.messages ?? [], [step.messages]);
 
-  const wires = useMemo<Wire[]>(() => {
-    const pairKey = (m: Message) => [m.from, m.to].sort().join("|");
-    const perPair = new Map<string, number>();
-    for (const m of messages) perPair.set(pairKey(m), (perPair.get(pairKey(m)) ?? 0) + 1);
-    const seen = new Map<string, number>();
-
-    return messages.flatMap((message) => {
-      const a = positions.get(message.from);
-      const b = positions.get(message.to);
-      if (!a || !b) return [];
-      const key = pairKey(message);
-      const count = perPair.get(key) ?? 1;
-      const nth = seen.get(key) ?? 0;
-      seen.set(key, nth + 1);
-
-      const gap = 7;
-      let start = edgePoint(a, b, cardW / 2 + gap, cardH / 2 + gap);
-      let end = edgePoint(b, a, cardW / 2 + gap, cardH / 2 + gap);
-
-      // Messages between the same two cards run side by side. The normal is
-      // taken from the sorted pair so both directions shift consistently.
-      const [first, second] = message.from < message.to ? [a, b] : [b, a];
-      const length = Math.hypot(second.x - first.x, second.y - first.y) || 1;
-      const normal = { x: -(second.y - first.y) / length, y: (second.x - first.x) / length };
-      const offset = (nth - (count - 1) / 2) * 26;
-      start = { x: start.x + normal.x * offset, y: start.y + normal.y * offset };
-      end = { x: end.x + normal.x * offset, y: end.y + normal.y * offset };
-
-      if (message.blocked) end = lerp(start, end, 0.62);
-      const along = count === 1 ? 0.5 : 0.3 + (0.4 * nth) / (count - 1);
-      return [
-        {
-          message,
-          start,
-          end,
-          label: lerp(start, end, message.blocked ? 0.42 : along),
-          angle: (Math.atan2(end.y - start.y, end.x - start.x) * 180) / Math.PI,
-        },
-      ];
-    });
-  }, [messages, positions, cardW, cardH]);
+  const { wires, badges } = useMemo(
+    () =>
+      layoutStage({
+        width,
+        height,
+        cardW,
+        cardH,
+        compact,
+        positions,
+        messages,
+        badges: step.badges ?? {},
+      }),
+    [width, height, cardW, cardH, compact, positions, messages, step.badges],
+  );
+  const labelStyle = compact ? LABEL_STYLE.compact : LABEL_STYLE.regular;
+  const badgeStyle = compact ? BADGE_STYLE.compact : BADGE_STYLE.regular;
 
   const involved = useMemo(() => {
     const ids = new Set<string>(step.focus ?? []);
@@ -284,35 +232,13 @@ export function Stage({ actors, step, playKey, speed, highlight, onSelect }: Sta
             })}
           </svg>
 
-          <div key={`labels-${playKey}`} className="pointer-events-none absolute inset-0">
-            {wires.map((wire, i) => (
-              <motion.div
-                key={i}
-                className={cn(
-                  "absolute flex w-max items-center gap-1 rounded-md border px-1.5 py-0.5 text-center font-mono leading-tight font-medium shadow-sm",
-                  compact ? "max-w-[128px] text-[10px]" : "max-w-[210px] text-[11.5px]",
-                  LABEL_TONE[wire.message.tone ?? "info"],
-                )}
-                style={{ left: wire.label.x, top: wire.label.y, x: "-50%", y: "-50%" }}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: i * beat + travel * 0.45, duration: reduceMotion ? 0 : 0.2 }}
-              >
-                {wire.message.lock && <Lock className="size-3 shrink-0" aria-hidden="true" />}
-                <span className="min-w-0 break-words">{wire.message.label}</span>
-              </motion.div>
-            ))}
-          </div>
-
           {actors.map((actor) => {
             const point = positions.get(actor.id);
             if (!point) return null;
             const Icon = ICONS[actor.icon];
             const tone = step.tones?.[actor.id];
-            const badge = step.badges?.[actor.id];
             const active = involved.size === 0 || involved.has(actor.id);
             const lit = highlight === actor.id;
-            const badgeAbove = point.y / height > 0.68;
             return (
               <div
                 key={actor.id}
@@ -352,28 +278,57 @@ export function Stage({ actors, step, playKey, speed, highlight, onSelect }: Sta
                     {compact ? (actor.short ?? actor.name) : actor.name}
                   </span>
                 </button>
-                {badge && (
-                  <motion.div
-                    key={`${playKey}-${badge}`}
-                    className={cn(
-                      "pointer-events-none absolute left-1/2 z-10 w-max rounded border border-primary/25 bg-primary px-1.5 py-0.5 text-center font-mono leading-tight text-primary-foreground shadow-sm",
-                      compact ? "max-w-[124px] text-[9.5px]" : "max-w-[190px] text-[11px]",
-                      badgeAbove ? "bottom-full mb-1.5" : "top-full mt-1.5",
-                    )}
-                    style={{ x: "-50%" }}
-                    initial={{ opacity: 0, y: badgeAbove ? 4 : -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      delay: reduceMotion ? 0 : Math.min(messages.length * beat, 1.2 / speed),
-                      duration: reduceMotion ? 0 : 0.25,
-                    }}
-                  >
-                    {badge}
-                  </motion.div>
-                )}
               </div>
             );
           })}
+
+          <div key={`pills-${playKey}`} className="pointer-events-none absolute inset-0">
+            {wires.map((wire, i) => (
+              <motion.div
+                key={`label-${i}`}
+                className={cn(
+                  "absolute flex items-center justify-center gap-1 rounded-md border px-1.5 py-0.5 text-center font-mono leading-tight font-medium shadow-sm",
+                  LABEL_TONE[wire.message.tone ?? "info"],
+                )}
+                style={{
+                  left: wire.label.x,
+                  top: wire.label.y,
+                  x: "-50%",
+                  y: "-50%",
+                  width: wire.label.w,
+                  fontSize: labelStyle.font,
+                }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * beat + travel * 0.45, duration: reduceMotion ? 0 : 0.2 }}
+              >
+                {wire.message.lock && <Lock className="size-3 shrink-0" aria-hidden="true" />}
+                <span className="min-w-0 break-words">{wire.message.label}</span>
+              </motion.div>
+            ))}
+            {[...badges].map(([id, box]) => (
+              <motion.div
+                key={`badge-${id}`}
+                className="absolute rounded border border-primary/25 bg-primary px-1.5 py-0.5 text-center font-mono leading-tight break-words text-primary-foreground shadow-sm"
+                style={{
+                  left: box.x,
+                  top: box.y,
+                  x: "-50%",
+                  y: "-50%",
+                  width: box.w,
+                  fontSize: badgeStyle.font,
+                }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  delay: reduceMotion ? 0 : Math.min(messages.length * beat, 1.2 / speed),
+                  duration: reduceMotion ? 0 : 0.25,
+                }}
+              >
+                {step.badges?.[id]}
+              </motion.div>
+            ))}
+          </div>
         </>
       )}
     </div>
